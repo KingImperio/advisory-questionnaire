@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisory Website — Project Questionnaire</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <img src="assets/logo.png" alt="Logo" class="logo-img" onerror="this.onerror=null;this.src='assets/logo.svg'">
+        <div class="logo-text">
+          <span class="logo-brand">Advisory</span>
+          <span class="logo-sub">Project Questionnaire</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="step-indicator" id="stepIndicator">Step 1 / 9</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main class="main">
+    <div class="survey-container">
+
+      <!-- Step 1: Business Basics -->
+      <section class="survey-step active" data-step="1">
+        <div class="step-header">
+          <div class="step-icon">🏢</div>
+          <h2>Business Basics</h2>
+          <p class="step-desc">Tell us about the company. Start with the fundamentals.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="companyName">Company Name <span class="required">*</span></label>
+          <input type="text" id="companyName" placeholder="e.g. Apex Capital Advisory Ltd" required>
+        </div>
+
+        <div class="form-group">
+          <label for="companyReg">Companies House Registration Number <span class="required">*</span></label>
+          <input type="text" id="companyReg" placeholder="e.g. 12345678">
+          <span class="hint">Check at find-and-update.company-information.service.gov.uk</span>
+        </div>
+
+        <div class="form-group">
+          <label>FCA Authorization Status <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="fcaStatus" value="authorized">
+              <span class="radio-custom"></span>
+              <span>FCA Authorized Firm</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="fcaStatus" value="ar">
+              <span class="radio-custom"></span>
+              <span>Appointed Representative (AR) under another firm</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="fcaStatus" value="exempt">
+              <span class="radio-custom"></span>
+              <span>Exempt (e.g. corporate finance advisory only)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="fcaStatus" value="none">
+              <span class="radio-custom"></span>
+              <span>Not FCA authorized</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group conditional" id="fcaNumberGroup" style="display:none;">
+          <label for="fcaNumber">FCA Firm Reference Number</label>
+          <input type="text" id="fcaNumber" placeholder="e.g. 123456">
+          <span class="hint">Check at register.fca.org.uk</span>
+        </div>
+
+        <div class="form-group conditional" id="arFirmGroup" style="display:none;">
+          <label for="arFirm">Principal Firm Name & FCA Number</label>
+          <input type="text" id="arFirm" placeholder="e.g. XYZ Financial Services Ltd (FCA: 654321)">
+        </div>
+
+        <div class="form-group">
+          <label for="domain">Website Domain</label>
+          <input type="text" id="domain" placeholder="e.g. apexcapital.co.uk">
+          <span class="hint">Already purchased? Send the registrar login.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Business Email</label>
+          <input type="email" id="email" placeholder="e.g. info@apexcapital.co.uk">
+          <span class="hint">Professional email or Gmail?</span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Business Phone</label>
+          <input type="tel" id="phone" placeholder="e.g. +44 20 1234 5678">
+        </div>
+
+        <div class="form-group">
+          <label for="officeAddress">Office Address</label>
+          <textarea id="officeAddress" rows="2" placeholder="e.g. 123 Fleet Street, London, EC4A 2DQ"></textarea>
+        </div>
+      </section>
+
+      <!-- Step 2: Services -->
+      <section class="survey-step" data-step="2">
+        <div class="step-header">
+          <div class="step-icon">💼</div>
+          <h2>Services</h2>
+          <p class="step-desc">What does the firm actually do? Select all that apply and add details.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Which services does the firm offer? <span class="required">*</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="services" value="portfolio-management"><span class="checkbox-custom"></span><span>Portfolio Management</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="investment-advisory"><span class="checkbox-custom"></span><span>Investment Advisory</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="debt-fundraising"><span class="checkbox-custom"></span><span>Debt Fundraising / Capital Raising (Debt)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="equity-fundraising"><span class="checkbox-custom"></span><span>Equity Fundraising / Capital Raising (Equity)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="fp-a"><span class="checkbox-custom"></span><span>Financial Planning &amp; Analysis (FP&A)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="ma-advisory"><span class="checkbox-custom"></span><span>M&A Advisory (Mergers &amp; Acquisitions)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="valuation"><span class="checkbox-custom"></span><span>Valuation &amp; Financial Modeling</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="restructuring"><span class="checkbox-custom"></span><span>Restructuring &amp; Turnaround</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="tax-advisory"><span class="checkbox-custom"></span><span>Tax Advisory</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="recruiting"><span class="checkbox-custom"></span><span>Executive / Finance Team Recruitment</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="compliance"><span class="checkbox-custom"></span><span>Compliance &amp; Regulatory Advisory</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="death-benefits"><span class="checkbox-custom"></span><span>Death / Burial Benefits Products</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="services" value="other"><span class="checkbox-custom"></span><span>Other (specify below)</span></label>
+          </div>
+        </div>
+
+        <div class="form-group conditional" id="otherServiceGroup" style="display:none;">
+          <label for="otherService">Other Services</label>
+          <textarea id="otherService" rows="2" placeholder="Describe any other services not listed above"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceDescription">Brief description of each selected service <span class="required">*</span></label>
+          <textarea id="serviceDescription" rows="6" placeholder="For each service you selected, write a 1-2 sentence description.&#10;&#10;e.g.&#10;Debt Fundraising: We help businesses secure commercial loans, asset finance, and invoice factoring facilities.&#10;&#10;Equity Fundraising: We guide businesses through seed rounds, Series A/B/C, and connect them with VCs."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="businessModel">How does the firm make money? <span class="required">*</span></label>
+          <textarea id="businessModel" rows="3" placeholder="e.g. Success fee (% of capital raised), retainer fees, hourly consulting, commission on deals..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dealSize">Typical deal / engagement size</label>
+          <input type="text" id="dealSize" placeholder="e.g. £50K - £5M per engagement">
+        </div>
+
+        <div class="form-group">
+          <label for="uniqueEdge">What makes this firm different from competitors? <span class="required">*</span></label>
+          <textarea id="uniqueEdge" rows="3" placeholder="e.g. 'We're the only firm combining debt and equity advisory with hands-on FP&A support.'"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="trackRecord">Track record — any numbers to back it up?</label>
+          <textarea id="trackRecord" rows="3" placeholder="e.g. 'Raised £25M for 30+ SMEs in 2024', 'Managed £50M AUM'"></textarea>
+        </div>
+      </section>
+
+      <!-- Step 3: Target Clients -->
+      <section class="survey-step" data-step="3">
+        <div class="step-header">
+          <div class="step-icon">🎯</div>
+          <h2>Target Clients</h2>
+          <p class="step-desc">Who are you actually selling to? Be specific.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Client segments (select all that apply) <span class="required">*</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="startups"><span class="checkbox-custom"></span><span>Startups (pre-revenue to Seed)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="scaleups"><span class="checkbox-custom"></span><span>Scale-ups (Series A+, growing fast)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="sme"><span class="checkbox-custom"></span><span>SMEs (established, £1M-£50M revenue)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="midmarket"><span class="checkbox-custom"></span><span>Mid-market (£50M-£500M revenue)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="enterprise"><span class="checkbox-custom"></span><span>Enterprise (£500M+ revenue)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="family-office"><span class="checkbox-custom"></span><span>Family Offices / HNWIs</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="segments" value="institutions"><span class="checkbox-custom"></span><span>Institutions (pensions, endowments)</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="industries">Target industries</label>
+          <textarea id="industries" rows="3" placeholder="e.g. Technology, Healthcare, Financial Services, Real Estate, Energy, Manufacturing... (or 'all industries')"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="clientExamples">Give me 2-3 example clients <span class="required">*</span></label>
+          <textarea id="clientExamples" rows="5" placeholder="Use real examples (change names if needed):&#10;&#10;1. 'A London fintech startup with 15 employees raising £2M Seed round — we built their pitch deck and connected them with 3 VCs. Closed in 8 weeks.'&#10;&#10;2. 'A Manchester manufacturing company with £20M revenue needing £5M asset finance — we negotiated with 4 banks.'"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="geography">Geographic focus</label>
+          <input type="text" id="geography" placeholder="e.g. UK only, or UK + Africa, or global">
+        </div>
+      </section>
+
+      <!-- Step 4: Team -->
+      <section class="survey-step" data-step="4">
+        <div class="step-header">
+          <div class="step-icon">👥</div>
+          <h2>Team &amp; Credentials</h2>
+          <p class="step-desc">People buy from people. Tell us about the team.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="teamSize">How many people work at the firm? <span class="required">*</span></label>
+          <input type="text" id="teamSize" placeholder="e.g. 5">
+        </div>
+
+        <div class="form-group">
+          <label for="teamRoles">Team members, their roles, and qualifications</label>
+          <textarea id="teamRoles" rows="6" placeholder="e.g.&#10;1. John Smith — Founder &amp; CEO, CFA Charterholder, MBA (LBS)&#10;2. Sarah Jones — Head of Advisory, CISI Diploma, 15 years corporate finance&#10;3. James Brown — FP&amp;A Analyst, ACCA, ex-Deloitte"></textarea>
+          <span class="hint">Include qualifications (CFA, CISI, CFP, ACCA, MBA, etc.) — clients check these.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="founderStory">Founder story — why did you start this firm? <span class="required">*</span></label>
+          <textarea id="founderStory" rows="4" placeholder="This is usually the most compelling content on the site. People connect with the 'why'."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Do you have professional headshots / team photos?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="photos" value="yes"><span class="radio-custom"></span><span>Yes — professional photos</span></label>
+            <label class="radio-label"><input type="radio" name="photos" value="phone"><span class="radio-custom"></span><span>Phone photos (can work with these)</span></label>
+            <label class="radio-label"><input type="radio" name="photos" value="no"><span class="radio-custom"></span><span>No photos yet</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="awards">Any awards, certifications, or partnerships worth displaying?</label>
+          <textarea id="awards" rows="3" placeholder="e.g. 'BDO Alliance partner', 'Sunday Times Fast Track 100'"></textarea>
+        </div>
+      </section>
+
+      <!-- Step 5: Content -->
+      <section class="survey-step" data-step="5">
+        <div class="step-header">
+          <div class="step-icon">📝</div>
+          <h2>Content &amp; Social Proof</h2>
+          <p class="step-desc">What existing content and proof do you have?</p>
+        </div>
+
+        <div class="form-group">
+          <label>Do you have any of the following? (Select all)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="content" value="website"><span class="checkbox-custom"></span><span>Existing website (even a bad one)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="pitch-deck"><span class="checkbox-custom"></span><span>Company profile / pitch deck</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="testimonials"><span class="checkbox-custom"></span><span>Client testimonials or reviews</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="case-studies"><span class="checkbox-custom"></span><span>Case studies (even anonymized)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="blog"><span class="checkbox-custom"></span><span>Blog posts / articles / LinkedIn posts</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="whitepapers"><span class="checkbox-custom"></span><span>Whitepapers / guides / reports</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="videos"><span class="checkbox-custom"></span><span>Videos / webinars</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="content" value="none"><span class="checkbox-custom"></span><span>None — starting from scratch</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="testimonials">Client testimonials (paste any you have)</label>
+          <textarea id="testimonials" rows="4" placeholder="Even WhatsApp messages work. We can clean them up.&#10;&#10;e.g. 'They secured our £2M funding in 6 weeks.' — James, CEO, TechStart Ltd"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="competitorSites">Send me 2-3 websites you think look good</label>
+          <textarea id="competitorSites" rows="3" placeholder="Doesn't have to be in finance. Just design/style you like.&#10;&#10;e.g.&#10;1. https://www.fisherinvestments.com&#10;2. https://www.closebrothers.com"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="existingContent">Paste any existing content you want to use</label>
+          <textarea id="existingContent" rows="5" placeholder="Company descriptions, service blurbs, about us text — anything you've already written."></textarea>
+        </div>
+      </section>
+
+      <!-- Step 6: AI Examiner -->
+      <section class="survey-step" data-step="6">
+        <div class="step-header">
+          <div class="step-icon">🤖</div>
+          <h2>AI Examiner / Lead Qualification Tool</h2>
+          <p class="step-desc">The smart feature that triages visitors and routes them to the right advisor.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Do you want an AI-powered triage tool on the site? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="aiEnabled" value="yes-ai"><span class="radio-custom"></span><span>Yes — actual AI that analyzes answers and recommends services</span></label>
+            <label class="radio-label"><input type="radio" name="aiEnabled" value="yes-form"><span class="radio-custom"></span><span>Yes — smart form with branching logic (no real AI)</span></label>
+            <label class="radio-label"><input type="radio" name="aiEnabled" value="no"><span class="radio-custom"></span><span>No — just a contact form is fine</span></label>
+          </div>
+        </div>
+
+        <div class="ai-questions" id="aiQuestions" style="display:none;">
+          <div class="form-group">
+            <label for="aiQuestionsList">What questions should the tool ask? <span class="required">*</span></label>
+            <textarea id="aiQuestionsList" rows="6" placeholder="e.g.&#10;1. What's your company's annual revenue? (&lt;£1M / £1M-£10M / £10M-£50M / £50M+)&#10;2. How many employees? (&lt;10 / 10-50 / 50-200 / 200+)&#10;3. What industry? (dropdown)&#10;4. Primary need? (Capital raising / Advisory / M&A / Restructuring)&#10;5. Timeline? (Urgent / 1-3 months / 3-6 months / Exploring)&#10;6. Budget range? (Under £10K / £10K-50K / £50K+ / Not sure)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="aiOutput">What should the tool output / show at the end? <span class="required">*</span></label>
+            <textarea id="aiOutput" rows="4" placeholder="e.g.&#10;- Service recommendation ('You need Debt Fundraising + FP&A')&#10;- Financial Health Score (0-100)&#10;- Suggested next step ('Book a free 30-min consultation')&#10;- PDF report"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="aiLeads">Who gets the lead and how? <span class="required">*</span></label>
+            <textarea id="aiLeads" rows="3" placeholder="e.g. 'Email to john@company.co.uk + HubSpot CRM' or 'WhatsApp notification to +44 7xxx'"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="aiFollowup">What's the follow-up process?</label>
+            <textarea id="aiFollowup" rows="3" placeholder="e.g. 'Call within 24 hours', 'Email with proposal within 48 hours'"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 7: Technical -->
+      <section class="survey-step" data-step="7">
+        <div class="step-header">
+          <div class="step-icon">⚙️</div>
+          <h2>Technical Requirements</h2>
+          <p class="step-desc">The plumbing. What tools and integrations do you need?</p>
+        </div>
+
+        <div class="form-group">
+          <label>How should visitors interact with the site?</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="features" value="contact-form"><span class="checkbox-custom"></span><span>Contact form</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="booking"><span class="checkbox-custom"></span><span>Appointment booking (Calendly, etc.)</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="live-chat"><span class="checkbox-custom"></span><span>Live chat / chatbot</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="whatsapp"><span class="checkbox-custom"></span><span>WhatsApp integration</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="newsletter"><span class="checkbox-custom"></span><span>Newsletter signup</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="client-portal"><span class="checkbox-custom"></span><span>Client login portal</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="blog"><span class="checkbox-custom"></span><span>Blog / insights section</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="features" value="calculators"><span class="checkbox-custom"></span><span>Financial calculators / tools</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="crm">Do you use a CRM? Which one?</label>
+          <input type="text" id="crm" placeholder="e.g. HubSpot, Salesforce, Pipedrive, None">
+        </div>
+
+        <div class="form-group">
+          <label for="emailMarketing">Email marketing platform?</label>
+          <input type="text" id="emailMarketing" placeholder="e.g. Mailchimp, ConvertKit, ActiveCampaign, None">
+        </div>
+
+        <div class="form-group">
+          <label>Analytics preference?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="analytics" value="ga4"><span class="radio-custom"></span><span>Google Analytics 4</span></label>
+            <label class="radio-label"><input type="radio" name="analytics" value="plausible"><span class="radio-custom"></span><span>Plausible (privacy-friendly)</span></label>
+            <label class="radio-label"><input type="radio" name="analytics" value="none"><span class="radio-custom"></span><span>No analytics needed</span></label>
+            <label class="radio-label"><input type="radio" name="analytics" value="other"><span class="radio-custom"></span><span>Other</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="languages">Languages needed?</label>
+          <input type="text" id="languages" placeholder="e.g. English only, or English + French">
+        </div>
+      </section>
+
+      <!-- Step 8: Compliance -->
+      <section class="survey-step" data-step="8">
+        <div class="step-header">
+          <div class="step-icon">⚖️</div>
+          <h2>Legal &amp; Compliance</h2>
+          <p class="step-desc">Financial services is heavily regulated. Don't skip this.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Do you have a Privacy Policy? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="privacy" value="yes"><span class="radio-custom"></span><span>Yes — I'll send it</span></label>
+            <label class="radio-label"><input type="radio" name="privacy" value="need"><span class="radio-custom"></span><span>No — need to create one</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Do you have Terms of Use for the website?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="terms" value="yes"><span class="radio-custom"></span><span>Yes — I'll send it</span></label>
+            <label class="radio-label"><input type="radio" name="terms" value="need"><span class="radio-custom"></span><span>No — need to create one</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="disclaimers">What disclaimers / regulatory text need to appear on the site?</label>
+          <textarea id="disclaimers" rows="4" placeholder="e.g.&#10;- 'Apex Capital Advisory Ltd is authorized and regulated by the FCA (FRN: 123456).'&#10;- 'Past performance is not indicative of future results.'&#10;- 'This website does not constitute investment advice.'"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Is there a compliance officer or solicitor who needs to approve the site?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="complianceApprover" value="yes"><span class="radio-custom"></span><span>Yes — need them to review before launch</span></label>
+            <label class="radio-label"><input type="radio" name="complianceApprover" value="no"><span class="radio-custom"></span><span>No — I can approve it myself</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="icoRegistration">ICO Registration (UK GDPR)?</label>
+          <input type="text" id="icoRegistration" placeholder="e.g. ZA123456 or 'Not registered yet'">
+          <span class="hint">Required for any UK business processing personal data. Check at ico.org.uk</span>
+        </div>
+      </section>
+
+      <!-- Step 9: Timeline & Budget -->
+      <section class="survey-step" data-step="9">
+        <div class="step-header">
+          <div class="step-icon">📅</div>
+          <h2>Timeline &amp; Budget</h2>
+          <p class="step-desc">When do you need this live? And how are we handling payment?</p>
+        </div>
+
+        <div class="form-group">
+          <label for="launchDate">When do you need the site live? <span class="required">*</span></label>
+          <input type="date" id="launchDate">
+        </div>
+
+        <div class="form-group">
+          <label for="contentDeadline">When will you deliver all content (copy, images, brand assets)?</label>
+          <input type="date" id="contentDeadline">
+          <span class="hint">I can't build pages without content. This determines when I can start each section.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Is there a budget for this project?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="budget" value="paid"><span class="radio-custom"></span><span>Yes — paying full rate</span></label>
+            <label class="radio-label"><input type="radio" name="budget" value="discount"><span class="radio-custom"></span><span>Yes — family discount</span></label>
+            <label class="radio-label"><input type="radio" name="budget" value="free"><span class="radio-custom"></span><span>Family favor — no budget</span></label>
+          </div>
+        </div>
+
+        <div class="form-group conditional" id="budgetAmountGroup" style="display:none;">
+          <label for="budgetAmount">Budget amount (if known)</label>
+          <input type="text" id="budgetAmount" placeholder="e.g. £3,000">
+        </div>
+
+        <div class="form-group">
+          <label>Who approves changes and final sign-off?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="approver" value="me"><span class="radio-custom"></span><span>Just me — I make the decisions</span></label>
+            <label class="radio-label"><input type="radio" name="approver" value="team"><span class="radio-custom"></span><span>Me + team review</span></label>
+            <label class="radio-label"><input type="radio" name="approver" value="compliance"><span class="radio-custom"></span><span>Compliance / legal needs to sign off</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">What's the #1 priority for this site?</label>
+          <textarea id="priority" rows="3" placeholder="e.g. 'Generate leads — every visitor should book a call' or 'Look professional — it's our digital storefront'"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="additionalNotes">Anything else I should know?</label>
+          <textarea id="additionalNotes" rows="4" placeholder="Anything not covered above. Fire away."></textarea>
+        </div>
+      </section>
+
+      <!-- Completion -->
+      <section class="survey-step completion-step" data-step="complete" style="display:none;">
+        <div class="step-header">
+          <div class="step-icon">✅</div>
+          <h2>All Done!</h2>
+          <p class="step-desc">Thanks for filling this out. I've got everything I need to start building.</p>
+        </div>
+        <div class="completion-summary" id="completionSummary"></div>
+        <div class="completion-actions">
+          <button class="btn btn-primary" onclick="downloadSummary()">Download Summary (JSON)</button>
+          <button class="btn btn-secondary" onclick="copyToClipboard()">Copy to Clipboard</button>
+          <button class="btn btn-secondary" onclick="resetSurvey()">Start Over</button>
+        </div>
+      </section>
+
+      <!-- Nav -->
+      <div class="survey-nav">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevStep()" style="visibility:hidden;">← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Code by Oracule</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
